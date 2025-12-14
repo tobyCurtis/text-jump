@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Text Jump",
+  "version": "1.0",
+  "description": "Highlight text on a page and jump back to it with a hotkey.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "commands": {
+    "save_marker": {
+      "suggested_key": {
+        "default": "Shift+Command+W"
+      },
+      "description": "Save highlighted text as marker for this page"
+    },
+    "jump_to_marker": {
+      "suggested_key": {
+        "default": "Shift+Command+E"
+      },
+      "description": "Jump to the saved marker on this page"
+    }
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
